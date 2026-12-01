@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="manifest" href="manifest.json"><meta name="theme-color" content="#101018"><title>JellyList</title><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{box-sizing:border-box}body{font:16px system-ui,sans-serif;max-width:760px;margin:0 auto;padding:20px;color:#20252b;background:#f5f6f8}h1{font-size:26px;margin:0}header{display:flex;flex-direction:column;align-items:flex-start;gap:12px}.toolbar{display:flex;flex-wrap:wrap;gap:6px}.toolbar button{display:inline-flex;align-items:center;gap:5px;padding:8px 10px;font-size:14px}.toolbar svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}.toolbar button[aria-expanded=true]{background:#243c55;color:white;border-color:#243c55}.panel{background:white;padding:12px;border-radius:8px;margin:12px 0}.panel[hidden]{display:none}.panel label{display:block;margin:8px 0}.panel input{width:auto}button,input{font:inherit;border:1px solid #ccd1d7;border-radius:8px;padding:12px;background:white;color:inherit}button{cursor:pointer}button:disabled{opacity:.5}nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(75px,1fr));gap:6px;margin:20px 0 12px}nav button{padding:10px 3px;font-size:14px}nav button[aria-pressed=true]{background:#243c55;color:white;border-color:#243c55}nav strong{display:block;font-size:20px}input{width:100%}#status,#updated,#count{font-size:13px;color:#56616c}#status{margin-bottom:4px}#updated{margin-top:0}ul{list-style:none;padding:0;background:white;border-radius:10px;overflow:hidden}li{padding:13px 15px;border-bottom:1px solid #e5e7eb}li:last-child{border:0}li small{display:block;color:#56616c;margin-top:4px}button:focus-visible,input:focus-visible{outline:3px solid #759bc0;outline-offset:2px}
+li{display:flex;gap:12px;align-items:center}li .placeholder{width:54px;height:81px;flex:0 0 54px;border-radius:4px;background:transparent;color:#82909d;display:grid;place-items:center}li .placeholder svg{width:34px;height:34px}li img{flex:0 0 54px;width:54px;height:81px;object-fit:contain;background:transparent;border-radius:4px}#progress{font-size:13px;color:#56616c}#artwork{width:auto}label{font-size:14px}
+details{background:white;padding:12px;border-radius:8px;margin:12px 0}details label{display:block;margin:8px 0}details input{width:auto}#settings button{margin:4px 0}#storage,#installStatus,#libraryStatus{font-size:13px;color:#56616c}#activity{display:flex;align-items:center;gap:9px;font-size:13px;color:#56616c}#activity[hidden]{display:none}#activity progress{width:85px;accent-color:#243c55}#artStats{font-size:13px;color:#56616c}summary{cursor:pointer}#information p{overflow-wrap:anywhere}
+:root{color-scheme:dark;--bg:#101018;--surface:#191923;--line:#323340;--muted:#b3b7c5;--cyan:#00a4dc;--purple:#aa5cc3}
+body{background:var(--bg);color:#f5f5f8;font:16px/1.45 "Noto Sans",Roboto,"Segoe UI",Arial,sans-serif;max-width:900px;padding:16px 20px 32px}h1{display:flex;align-items:center;gap:10px;font-size:28px;font-weight:650;letter-spacing:-.5px}header{padding:8px 0 12px;border-bottom:1px solid var(--line)}
+button,input{background:#222330;border:1px solid #414352;color:#f5f5f8;border-radius:5px}button:hover:not(:disabled){background:#303343;border-color:var(--cyan)}button:focus-visible,input:focus-visible{outline:2px solid #36c5f4;outline-offset:3px}input[type=checkbox]{accent-color:var(--cyan)}input::placeholder{color:var(--muted)}
+.toolbar button[aria-expanded=true],nav button[aria-pressed=true]{background:#163344;color:#fff;border-color:var(--cyan)}.toolbar button[aria-expanded=true] svg{stroke:#34c7f5}nav{gap:8px;margin:16px 0 12px}nav button{background:var(--surface);border-radius:5px;border-bottom:3px solid transparent}nav button[aria-pressed=true]{border-bottom:3px solid var(--cyan)}nav strong{font-weight:650}nav button[aria-pressed=true] strong{color:#65d6fa}
+.panel,details,ul{background:var(--surface);border:1px solid var(--line);border-radius:6px}.panel{padding:16px}hr{border:0;border-top:1px solid var(--line);margin:16px 0}li{border-color:var(--line);padding:12px 14px}li:hover{background:#22232f}li strong{font-weight:400}li .placeholder{color:#82909d}li small,#status,#updated,#count,#progress,#storage,#installStatus,#libraryStatus,#activity,#artStats{color:var(--muted)}#activity progress,progress{accent-color:var(--cyan)}#search{background:#1c1d28;border-color:#424555}#search:focus{border-color:var(--cyan)}
+@media(max-width:480px){body{padding:12px}h1{font-size:25px}.toolbar{gap:5px}.toolbar button{padding:8px 7px;font-size:13px}nav{gap:5px}nav button{font-size:13px}nav strong{font-size:18px}}
+[hidden]{display:none!important}a{color:#65d6fa}.connection{max-width:620px;margin:24px auto}.connection input:not([type=checkbox]){width:100%}.connection label{margin-top:14px}.connection button{margin:8px 4px 0 0}.connection p{overflow-wrap:anywhere}.primary{background:#00a4dc;color:#08151c;font-weight:700}.muted{color:var(--muted)}
+#stickyControls{position:sticky;top:0;z-index:10;background:var(--bg);padding:4px 0 10px;box-shadow:0 5px 8px #101018aa}body:has(#catalogueView[hidden]) #categories,body:has(#catalogueView[hidden]) #search{display:none}#categories{display:flex;overflow-x:auto;gap:8px;margin:10px 0;scrollbar-width:thin}#categories button{flex:1 0 85px;min-width:85px;overflow-wrap:anywhere}#stickyControls header{padding-top:4px}#stickyControls:has(#toolbar[hidden]){position:static} @media(max-height:450px){#stickyControls{position:static}}
+
+.coffee-button{display:inline-block;background:#ffdd00;color:#171717;font-weight:700;border-radius:6px;padding:10px 18px;text-decoration:none;line-height:1.5}.coffee-button:hover{background:#ffe75c;color:#171717}.coffee-button:focus-visible{outline:2px solid #65d6fa;outline-offset:4px}
+</style>
+</head>
+<body>
+
+<div id="stickyControls"><header><h1><img src="icon-192.png" alt="" width="36" height="36">JellyList</h1><div class="toolbar" id="toolbar" hidden role="group" aria-label="Application controls"><button type="button" id="refresh"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7v5h-5M4 17v-5h5"/><path d="M6 8a7 7 0 0 1 12-2l2 6M4 12l2 6a7 7 0 0 0 12-2"/></svg>Refresh</button><button type="button" id="toggleInformation" aria-controls="information" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7h.01"/></svg>Information</button><button type="button" id="toggleSettings" aria-controls="settings" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M5 19l2-2M17 7l2-2"/></svg>Settings</button></div></header><nav aria-label="Media categories" id="categories"></nav>
+<input id="search" type="search" placeholder="Search titles, artists or years…" aria-label="Search catalogue">
+</div><section class="panel" id="updateNotice" hidden><strong>Application update ready</strong><p id="updateMessage" role="status"></p><button id="updateNow">Update now</button> <button id="updateLater">Later</button></section><section id="setup" class="panel connection" hidden><h2>Connect to Jellyfin</h2><p>Take your media catalogue wherever you go.</p><form id="connectForm"><label for="serverInput">Jellyfin server address</label><input id="serverInput" type="url" required placeholder="http://192.168.1.100:8096" autocomplete="off"><label for="keyInput">Jellyfin API key</label><input id="keyInput" type="password" required autocomplete="off"><label><input id="showKey" type="checkbox"> Show API key</label><p class="muted">Use a dedicated API key. It can grant broad server access and is stored unencrypted in this browser. Requests go directly to your server. Prefer HTTPS where available; HTTP exposes the key to your local network.</p><button class="primary" id="testSetup" type="submit">Test connection</button></form><p id="setupStatus" role="status"></p><div id="setupLibraries" hidden><h3>Select libraries</h3><div id="setupChoices"></div><button id="connectSave" class="primary">Save and synchronise</button></div><p><a href="../getting-started.html" target="_blank" rel="noopener">Getting started</a></p></section><main id="catalogueView" hidden><p id="status" role="status">Starting…</p><div id="activity" hidden role="status"><progress aria-label="Synchronisation in progress"></progress><span id="progress"></span></div><section class="panel" id="information" aria-label="Information" hidden><strong>Information</strong><p id="timings"></p><p id="updated"></p><hr><strong>Support JellyList</strong><p>Finding JellyList useful? Help support its continued development with an optional contribution.</p><a class="coffee-button" href="https://buymeacoffee.com/timplumb" target="_blank" rel="noopener noreferrer">☕ Buy me a coffee</a><p class="muted">Opens an external website; internet access required.</p></section>
+<section class="panel" id="settings" aria-label="Settings" hidden><strong>Settings · v0.5.1.4</strong><hr><strong>Application updates</strong><p>Checks for new releases on launch or return to the app, at most once every 24 hours after a successful current-version check.</p><button id="checkUpdate">Check for application updates</button><p id="updateStatus" role="status"></p><hr><strong>Jellyfin connection</strong><p id="connectionAddress"></p><button id="testConnection">Test connection</button> <button id="changeConnection">Change connection</button> <button id="resetConnection">Disconnect and reset</button><p id="connectionStatus" role="status"></p><p><a href="../getting-started.html" target="_blank" rel="noopener">Getting started</a></p><p id="installStatus"></p><button id="install" hidden>Install application</button><hr><strong>Artwork</strong><div id="artOptions"></div><button id="downloadArt">Download missing artwork</button> <button id="cancelArt" disabled>Cancel artwork download</button><p id="artProgress" role="status"></p><p id="artStats"></p><p id="storage"></p><button id="measure">Check storage</button> <button id="clearArt">Clear cached artwork</button><hr><button id="discover">Discover Jellyfin libraries</button><p id="libraryStatus">Default: all libraries</p><div id="libraries"></div><button id="apply" hidden>Save selection and refresh</button></section>
+<p id="count"></p><ul id="list"></ul></main>
+<script>
+'use strict';
+const APP_VERSION='0.5.1.4';
+let updateSafe=()=>true;
+const timeout = 120000, interval = 24*60*60*1000, limit = 200;
+const types = {All:'All',Movie:'Movies',Series:'Shows',MusicAlbum:'Music'};
+const supported={movies:'Movie',tvshows:'Series',music:'MusicAlbum'};
+const keys = ['Movie','Series','MusicAlbum'];
+const $ = id => document.getElementById(id);
+const read = key => {try{return JSON.parse(localStorage.getItem(key));}catch{return null;}};
+const write = (key,value) => {try{localStorage.setItem(key,JSON.stringify(value));return true;}catch{return false;}};
+const configKey='jellylist-v05:connection';
+function normalise(value){const u=new URL(value.trim());if(!['http:','https:'].includes(u.protocol)||u.username||u.password||u.search||u.hash)throw new Error('Enter an HTTP or HTTPS server address without credentials, query or fragment');return u.href.replace(/\/+$/,'');}
+async function direct(address,key,path,kind='json',signal=null,ms=timeout){
+ const c=new AbortController(),timer=setTimeout(()=>c.abort(),ms);const abort=()=>c.abort();if(signal?.aborted)abort();else signal?.addEventListener('abort',abort,{once:true});
+ try{const r=await fetch(address+path,{headers:{Authorization:`MediaBrowser Token="${key}"`},signal:c.signal,cache:'no-store',credentials:'omit',redirect:'error',referrerPolicy:'no-referrer'});if(!r.ok)throw new Error(r.status===401||r.status===403?'Authentication refused (HTTP '+r.status+'). Check your API key.':'HTTP '+r.status);return await(kind==='json'?r.json():r.blob());}catch(e){if(e instanceof TypeError)throw new Error('Connection blocked or server unreachable. Check address, Wi-Fi, local network permission, HTTPS and CORS.');throw e;}finally{clearTimeout(timer);signal?.removeEventListener('abort',abort);}
+}
+function mapLibraries(data){if(!Array.isArray(data))throw new Error('Unexpected Jellyfin library response');return data.filter(l=>l.ItemId&&l.Name&&supported[l.CollectionType]).map(l=>({id:l.ItemId,name:l.Name,type:supported[l.CollectionType]}));}
+let config=read(configKey),candidate=null;
+try{if(config){config.server=normalise(config.server);if(!config.key||!config.id)config=null;}}catch{config=null;}
+$('showKey').onchange=()=>{$('keyInput').type=$('showKey').checked?'text':'password';};
+function setup(){ $('setup').hidden=false;$('toolbar').hidden=true;$('catalogueView').hidden=true; }
+$('connectForm').oninput=()=>{candidate=null;$('setupLibraries').hidden=true;};
+$('connectForm').onsubmit=async e=>{e.preventDefault();candidate=null;$('setupLibraries').hidden=true;$('testSetup').disabled=true;$('setupStatus').textContent='Testing connection…';const address=$('serverInput').value,key=$('keyInput').value.trim();try{const server=normalise(address);if(!key||/["\\\r\n]/.test(key))throw new Error('Invalid API key');const libs=mapLibraries(await direct(server,key,'/Library/VirtualFolders','json',null,20000));if(address!==$('serverInput').value||key!==$('keyInput').value.trim())return;if(!libs.length)throw new Error('No supported movie, show or music libraries found');candidate={server,key,libs};$('setupChoices').replaceChildren();for(const l of libs){const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=l.id;c.checked=true;label.append(c,document.createTextNode(' '+l.name));$('setupChoices').append(label);}$('setupLibraries').hidden=false;$('setupStatus').textContent='Connection successful. Choose your libraries.';}catch(e){$('setupStatus').textContent=e.name==='AbortError'?'Connection timed out':e.message;}finally{$('testSetup').disabled=false;}};
+$('connectSave').onclick=()=>{if(!candidate)return;const ids=[...$('setupChoices').querySelectorAll('input:checked')].map(c=>c.value);if(!ids.length){$('setupStatus').textContent='Select at least one library';return;}const id=crypto.randomUUID(),prefix='jellylist-v05:'+id;if(!write(prefix+':libraries',candidate.libs)||!write(prefix+':selection',ids)||!write(configKey,{server:candidate.server,key:candidate.key,id})){localStorage.removeItem(prefix+':libraries');localStorage.removeItem(prefix+':selection');$('setupStatus').textContent='Unable to save settings. Check browser storage.';return;}location.reload();};
+function startCatalogue(config){
+const server=config.server,apiKey=config.key,prefix='jellylist-v05:'+config.id;
+$('setup').hidden=true;$('toolbar').hidden=false;$('catalogueView').hidden=false;$('connectionAddress').textContent=server;
+let selection=read(prefix+':selection');
+let discovered=read(prefix+':libraries')||[];
+const saved = read(prefix) || {};
+const old = null;
+const catalogue = {};
+for(const k of keys) catalogue[k] = saved[k] || {items:(old?.items||[]).filter(i=>i.type===k),updated:null};
+let connectionTesting=false;let category='All',busy=false,urls=[],generation=0, observer=null, artJob=null;
+updateSafe=()=>!busy&&!artJob&&!connectionTesting;
+const art=read(prefix+':artworkTypes')||{Movie:true,Series:false,MusicAlbum:false};
+const timing=read(prefix+':timings')||{};
+const known=()=>discovered.filter(l=>keys.includes(l.type));
+const selected=()=>known().filter(l=>selection===null||selection.includes(l.id));
+const mapped=()=>discovered.length>0 && discovered.every(l=>l.type!==undefined);
+const activeKeys=()=>mapped()?keys.filter(k=>selected().some(l=>l.type===k)):keys;
+const labelFor=k=>selected().filter(l=>l.type===k).map(l=>l.name).join(' / ')||types[k];
+function tabs(){return mapped()?selected().map(l=>({id:l.id,name:l.name,type:l.type})):keys.map(k=>({id:k,name:labelFor(k),type:k}));}
+function belongs(i,t){return i.type===t.type&&(!mapped()||i.libraries?.includes(t.id)||(!i.libraries?.length&&selected().filter(l=>l.type===t.type).length===1));}
+function activity(on,message=''){ $('activity').hidden=!on;$('progress').textContent=message; }
+function artUI(){const el=$('artOptions');el.replaceChildren();for(const k of activeKeys()){const l=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.checked=!!art[k];c.onchange=()=>{art[k]=c.checked;write(prefix+':artworkTypes',art);if(!c.checked&&artJob?.type===k)artJob.current?.abort();render();};l.append(c,document.createTextNode(' Show '+labelFor(k)+' artwork'));el.append(l);}}
+function artControls(){ $('refresh').disabled=busy||!!artJob; $('discover').disabled=busy||!!artJob; $('apply').disabled=busy||!!artJob; $('downloadArt').disabled=busy||!!artJob; $('cancelArt').disabled=!artJob||artJob.cancelled; $('clearArt').disabled=busy||!!artJob;for(const id of ['changeConnection','resetConnection','testConnection'])$(id).disabled=busy||!!artJob||connectionTesting; }
+
+
+const db = new Promise((resolve,reject)=>{
+  try{const r=indexedDB.open(prefix+':posters',1);r.onupgradeneeded=()=>r.result.createObjectStore('images');r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error('Artwork database blocked'));}catch(e){reject(e);}
+});
+db.catch(()=>{});
+async function store(mode,action){const d=await db;return new Promise((resolve,reject)=>{const tx=d.transaction('images',mode);const r=action(tx.objectStore('images'));tx.oncomplete=()=>resolve(r.result);tx.onerror=()=>reject(tx.error);tx.onabort=()=>reject(tx.error);});}
+const imageKey=i=>i.id+':'+i.tag;
+function placeholder(type){const el=document.createElement('span');el.className='placeholder';el.setAttribute('aria-hidden','true');const icons={Movie:'<rect x="3" y="3" width="18" height="18" rx="2"/><path d="M7 3v18M17 3v18M3 8h4m10 0h4M3 16h4m10 0h4"/>',Series:'<rect x="2" y="4" width="20" height="15" rx="2"/><path d="M8 22h8"/>',MusicAlbum:'<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/>'};const generic='<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/>';el.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">'+(Object.hasOwn(icons,type)?icons[type]:generic)+'</svg>';return el;}
+function seasonText(i){if(!Array.isArray(i.seasons))return 'Seasons not yet available';const nums=i.seasons.filter(n=>n>0);const parts=[];if(nums.length)parts.push('Seasons: '+nums.join(', '));if(i.seasons.includes(0))parts.push('Specials');return parts.join(' · ')||'No numbered seasons found';}
+function render(){
+  observer?.disconnect(); const gen=++generation;urls.forEach(URL.revokeObjectURL);urls=[];
+  const ts=tabs();if(category!=='All'&&!ts.some(t=>t.id===category))category='All';
+  const all=activeKeys().flatMap(k=>catalogue[k].items).filter(i=>!mapped()||ts.some(t=>belongs(i,t))).sort((a,b)=>a.title.localeCompare(b.title,undefined,{sensitivity:'base',numeric:true}));
+  $('categories').replaceChildren();
+  for(const t of [{id:'All',name:'All'},...ts]){const b=document.createElement('button'),n=document.createElement('strong');n.textContent=t.id==='All'?all.length:all.filter(i=>belongs(i,t)).length;b.append(n,document.createTextNode(t.name));b.setAttribute('aria-pressed',String(category===t.id));b.onclick=()=>{category=t.id;render();};$('categories').append(b);}
+  const q=$('search').value.trim().toLocaleLowerCase();
+  const scope=category==='All'?all:all.filter(i=>ts.some(t=>t.id===category&&belongs(i,t)));
+  const items=scope.filter(i=>[i.title,i.artist,i.year].join(' ').toLocaleLowerCase().includes(q));
+  const noun=scope.length===1?'title':'titles';
+  $('count').textContent=q?`${items.length} of ${scope.length} ${noun}`:`${scope.length} ${noun}`;
+  const pending=new Map();
+  const load=(fallback,i)=>{store('readonly',s=>s.get(imageKey(i))).then(blob=>{if(blob&&gen===generation&&fallback.isConnected){const img=document.createElement('img');img.alt='';const url=URL.createObjectURL(blob);urls.push(url);img.onerror=()=>{if(gen===generation&&img.parentNode)img.replaceWith(fallback);};fallback.replaceWith(img);img.src=url;}}).catch(()=>{});};
+  observer=typeof IntersectionObserver==='function'?new IntersectionObserver(entries=>{for(const e of entries){if(e.isIntersecting){const i=pending.get(e.target);observerForRender.unobserve(e.target);pending.delete(e.target);if(i&&gen===generation)load(e.target,i);}}},{rootMargin:'250px'}):null;
+  const observerForRender=observer;
+  const f=document.createDocumentFragment();
+  for(const i of items){const li=document.createElement('li'),box=document.createElement('div'),title=document.createElement('strong'),detail=document.createElement('small');title.textContent=i.title;detail.textContent=[i.artist,i.year,ts.filter(t=>belongs(i,t)).map(t=>t.name).join(' / ')||labelFor(i.type)].filter(Boolean).join(' · ');box.append(title,detail);if(i.type==='Series'){const seasons=document.createElement('small');seasons.textContent=seasonText(i);box.append(seasons);}li.append(box);f.append(li);
+    const fallback=placeholder(i.type);li.prepend(fallback);if(art[i.type]&&i.tag)pending.set(fallback,i);
+  }
+  if(!items.length){const li=document.createElement('li');li.textContent='No matching titles or catalogue not yet downloaded.';f.append(li);}
+  $('list').replaceChildren(f);for(const [el,i] of pending){if(observerForRender)observerForRender.observe(el);else load(el,i);}
+  $('timings').textContent=activeKeys().map(k=>timing[k]||labelFor(k)+': No fetch timing recorded').join(' | ');
+  $('updated').textContent=activeKeys().map(k=>labelFor(k)+': '+(catalogue[k].updated?new Date(catalogue[k].updated).toLocaleString('en-GB'):'Not synced')).join(' | ');
+}
+async function request(path,kind='json',signal=null){return direct(server,apiKey,path,kind,signal);}
+async function fetchCategory(k){
+  const parents=mapped()?selected().filter(l=>l.type===k).map(l=>l.id):selection===null?[null]:selection; const merged=new Map();
+  for(const parent of parents){for(const i of await fetchPageSet(k,parent)){const previous=merged.get(i.id);i.libraries=[...new Set([...(previous?.libraries||[]),...(parent?[parent]:[])])];if(!parent)delete i.libraries;merged.set(i.id,i);}}
+  return [...merged.values()];
+}
+async function fetchPageSet(k,parent){
+  const items=[],seen=new Set();let start=0;
+  while(true){const p=new URLSearchParams({Recursive:'true',IncludeItemTypes:k,SortBy:'SortName',EnableImages:'true',EnableUserData:'false',EnableTotalRecordCount:'false',StartIndex:String(start),Limit:String(limit)});if(parent)p.set('ParentId',parent);const data=await request('/Items?'+p);if(!Array.isArray(data.Items))throw new Error('Invalid response');
+    for(const i of data.Items){if(typeof i.Name!=='string'||!i.Id||i.Type!==k||seen.has(i.Id))throw new Error('Unexpected or repeated record');seen.add(i.Id);items.push({id:i.Id,title:i.Name,year:i.ProductionYear??null,type:k,artist:k==='MusicAlbum'?(i.AlbumArtist||(i.AlbumArtists||[]).map(a=>a.Name).join(', ')||(i.Artists||[]).join(', ')):'',tag:i.ImageTags?.Primary||null});}
+    start+=data.Items.length;$('progress').textContent=labelFor(k)+': '+start+' titles received';if(data.Items.length<limit)break;if(start>1000000)throw new Error('Pagination limit exceeded');
+  }return items;
+}
+async function fetchSeasons(shows){
+ const parents=mapped()?selected().filter(l=>l.type==='Series').map(l=>l.id):selection===null?[null]:selection;
+ const byId=new Map(shows.map(i=>[i.id,new Set()]));
+ for(const parent of parents){let start=0;const seen=new Set();while(true){
+  const p=new URLSearchParams({Recursive:'true',IncludeItemTypes:'Season',Fields:'ParentId',EnableImages:'false',EnableUserData:'false',EnableTotalRecordCount:'false',SortBy:'SortName',StartIndex:String(start),Limit:String(limit)});if(parent)p.set('ParentId',parent);
+  const data=await request('/Items?'+p);if(!Array.isArray(data.Items))throw new Error('Invalid season response');
+  for(const i of data.Items){if(!i.Id||seen.has(i.Id)||i.Type!=='Season')throw new Error('Unexpected or repeated season');seen.add(i.Id);const id=i.SeriesId||i.ParentId;if(!id)throw new Error('Season missing series ID');if(byId.has(id)&&Number.isInteger(i.IndexNumber)&&i.IndexNumber>=0)byId.get(id).add(i.IndexNumber);}
+  start+=data.Items.length;activity(true,'Shows: '+start+' season records received');if(data.Items.length<limit)break;if(start>1000000)throw new Error('Season pagination limit exceeded');
+ }}
+ for(const i of shows)i.seasons=[...byId.get(i.id)].sort((a,b)=>a-b);
+}
+async function posters(){
+ if(artJob||busy)return; if(!apiKey.trim()){$('artProgress').textContent='Configure your API key first';return;}
+ const items=activeKeys().filter(k=>art[k]).flatMap(k=>catalogue[k].items).filter(i=>i.tag&&(!mapped()||tabs().some(t=>belongs(i,t))));
+ const job=artJob={cancelled:false,current:null,type:null};artControls();let done=0,failed=0,processed=0,skipped=0;
+ const progress=document.createElement('progress');progress.max=items.length||1;progress.value=0;progress.setAttribute('aria-label','Artwork download progress');const message=document.createElement('span');$('artProgress').replaceChildren(progress,document.createTextNode(' '),message);
+ try{await db;for(const i of items){if(job.cancelled)break;job.type=i.type;if(!art[i.type]){skipped++;}else{try{const key=imageKey(i);if(!await store('readonly',s=>s.getKey(key))){if(job.cancelled||!art[i.type]){skipped++;processed++;continue;}job.current=new AbortController();const blob=await request('/Items/'+encodeURIComponent(i.id)+'/Images/Primary?maxWidth=160&maxHeight=240&quality=75','blob',job.current.signal);if(!blob.type.startsWith('image/'))throw new Error('Invalid image');await store('readwrite',s=>s.put(blob,key));}done++;}catch(e){if(job.cancelled||!art[i.type])skipped++;else failed++;if(e.name==='QuotaExceededError')break;}finally{job.current=null;}}processed++;progress.value=processed;message.textContent=`${processed}/${items.length} checked · ${done} cached · ${items.length-processed} remaining`;if(processed%20===0)await new Promise(r=>setTimeout(r,0));}
+ $('artProgress').textContent=`${job.cancelled?'Cancelled':'Artwork check finished'} · ${done} cached · ${failed} failed · ${skipped} skipped · ${items.length-processed} unchecked`;
+ }catch(e){$('artProgress').textContent='Artwork unavailable: '+e.message;}finally{artJob=null;artControls();render();await measure();}
+}
+$('downloadArt').onclick=()=>posters();$('cancelArt').onclick=()=>{if(artJob){artJob.cancelled=true;artJob.current?.abort();artControls();}};
+async function sync(force=false,artOnly=false){
+ if(busy||artJob)return;if(!apiKey.trim()){$('status').textContent='Configuration required: connect to Jellyfin first';return;}busy=true;$('refresh').disabled=true;artControls();const messages=[];let errors=0;
+ try{for(const k of (artOnly?[]:activeKeys())){if(!force&&catalogue[k].updated&&Date.now()-Date.parse(catalogue[k].updated)<interval&&(k!=='Series'||catalogue[k].seasonsUpdated))continue;const t=performance.now();activity(true,'Updating '+labelFor(k)+'…');try{const items=await fetchCategory(k);let seasonWarning='',seasonsUpdated=null;if(k==='Series'){const previous=new Map(catalogue[k].items.map(i=>[i.id,i.seasons]));for(const i of items){if(Array.isArray(previous.get(i.id)))i.seasons=previous.get(i.id);}try{activity(true,'Retrieving show seasons…');await fetchSeasons(items);seasonsUpdated=new Date().toISOString();}catch(e){seasonWarning=' · Season lookup failed: '+e.message+' (previous season data retained)';errors++;}}catalogue[k]={items,updated:new Date().toISOString(),...(k==='Series'?{seasonsUpdated}: {})};const ok=write(prefix,catalogue);timing[k]=`${labelFor(k)}: ${items.length} titles in ${((performance.now()-t)/1000).toFixed(1)}s${ok?'':' (not saved)'}${seasonWarning}`;messages.push(timing[k]);render();}catch(e){errors++;timing[k]=labelFor(k)+': '+(e.name==='AbortError'?'Timed out':e.message)+' (previous data retained)';messages.push(timing[k]);}}write(prefix+':timings',timing);render();
+ $('status').textContent=errors?messages.filter(m=>m.includes('retained')).join(' | '):messages.length?'Catalogue updated':'Using saved catalogue';
+ }finally{activity(false);busy=false;$('refresh').disabled=false;artControls();await measure();}if(activeKeys().some(k=>art[k])&&(force||messages.length))await posters();
+}
+window.addEventListener('unhandledrejection',e=>{$('status').textContent='Application error: '+(e.reason?.message||String(e.reason));});
+function togglePanel(id){const open=$(id).hidden;for(const [panel,button] of [['information','toggleInformation'],['settings','toggleSettings']]){const active=panel===id&&open;$(panel).hidden=!active;$(button).setAttribute('aria-expanded',String(active));}if(open)window.scrollTo({top:0,behavior:'auto'});}
+$('toggleInformation').onclick=()=>togglePanel('information');$('toggleSettings').onclick=()=>togglePanel('settings');
+$('search').addEventListener('input',render);$('refresh').onclick=()=>sync(true);
+function libraryUI(){
+ const el=$('libraries');el.replaceChildren();
+ for(const l of known()){const label=document.createElement('label'),c=document.createElement('input');c.type='checkbox';c.value=l.id;c.checked=selection===null||selection.includes(l.id);label.append(c,document.createTextNode(' '+l.name));el.append(label);}
+ $('apply').hidden=!known().length;
+ $('libraryStatus').textContent=!mapped()?'Discover libraries to refresh supported types and names':selection===null?'All supported libraries included':selected().length+' supported libraries selected';
+}
+$('discover').onclick=async()=>{if(busy||artJob)return;busy=true;$('refresh').disabled=true;artControls();activity(true,'Discovering libraries…');try{const data=await request('/Library/VirtualFolders');if(!Array.isArray(data))throw new Error('Invalid library response');discovered=data.filter(l=>l.ItemId&&l.Name).map(l=>({id:l.ItemId,name:l.Name,type:supported[l.CollectionType]||null}));if(selection!==null)selection=selection.filter(id=>known().some(l=>l.id===id));write(prefix+':selection',selection);write(prefix+':libraries',discovered);libraryUI();artUI();render();await measure();}catch(e){$('libraryStatus').textContent='Discovery failed: '+e.message;}finally{activity(false);busy=false;$('refresh').disabled=false;artControls();}};
+$('apply').onclick=()=>{if(busy||artJob)return;const ids=[...$('libraries').querySelectorAll('input:checked')].map(c=>c.value);if(!ids.length){$('libraryStatus').textContent='Select at least one library';return;}if(!write(prefix+':selection',ids)){ $('libraryStatus').textContent='Unable to save selection';return;}selection=ids;for(const k of keys)catalogue[k].updated=null;write(prefix,catalogue);libraryUI();artUI();render();sync(true);};
+libraryUI();artUI();render();
+async function measure(){try{let bytes=0,count=0;const cached=new Set();await store('readonly',s=>{const r=s.openCursor();r.onsuccess=()=>{const c=r.result;if(c){bytes+=c.value.size||0;count++;cached.add(c.key);c.continue();}};return r;});const n=new Blob([JSON.stringify(catalogue)]).size;$('storage').textContent=`Catalogue: ${(n/1024).toFixed(1)} KB · ${count} cached images: ${(bytes/1048576).toFixed(2)} MB`; $('artStats').textContent=activeKeys().map(k=>{const items=catalogue[k].items.filter(i=>i.tag);return labelFor(k)+': '+items.filter(i=>cached.has(imageKey(i))).length+' of '+items.length+' available images cached';}).join(' | ');}catch(e){$('storage').textContent='Artwork storage unavailable';}}
+$('measure').onclick=measure;
+$('clearArt').onclick=async()=>{if(busy||artJob){$('storage').textContent='Wait for synchronisation to finish first';return;}if(!confirm('Clear all cached artwork? Your catalogue will be kept.'))return;busy=true;$('refresh').disabled=true;artControls();try{await store('readwrite',s=>s.clear());for(const k of keys)art[k]=false;write(prefix+':artworkTypes',art);artUI();$('status').textContent='Cached artwork cleared';render();await measure();}catch(e){$('storage').textContent=e.message;}finally{busy=false;$('refresh').disabled=false;artControls();}};
+$('testConnection').onclick=async()=>{if(busy||artJob||connectionTesting)return;connectionTesting=true;artControls();$('connectionStatus').textContent='Testing…';try{await direct(server,apiKey,'/Library/VirtualFolders','json',null,20000);$('connectionStatus').textContent='Connection successful';}catch(e){$('connectionStatus').textContent=e.message;}finally{connectionTesting=false;artControls();}};
+async function reset(){if(busy||artJob||connectionTesting)return;if(!confirm('Remove this connection, catalogue and cached artwork from this device?'))return;busy=true;artControls();try{const d=await db;d.close();await new Promise((resolve,reject)=>{const r=indexedDB.deleteDatabase(prefix+':posters');r.onsuccess=resolve;r.onerror=()=>reject(r.error);r.onblocked=()=>reject(new Error('Close other JellyList tabs and try again'));});for(const k of Object.keys(localStorage))if(k===prefix||k.startsWith(prefix+':'))localStorage.removeItem(k);localStorage.removeItem(configKey);location.reload();}catch(e){$('connectionStatus').textContent='Reset failed: '+e.message;busy=false;artControls();}}
+$('resetConnection').onclick=reset;$('changeConnection').onclick=reset;
+measure();sync();
+} // startCatalogue
+if(config)startCatalogue(config);else setup();
+let installPrompt;window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;$('install').hidden=false;});$('install').onclick=async()=>{if(installPrompt){await installPrompt.prompt();installPrompt=null;$('install').hidden=true;}};
+// Application updates are independent of Jellyfin synchronisation.
+if('serviceWorker' in navigator && window.isSecureContext){
+ const checkKey='jellylist:appUpdateChecked', day=86400000;
+ let registration, checking=false, applying=false, readyWorker=null, dismissedVersion=null;
+ const status=message=>{$('updateStatus').textContent=message;};
+ function workerVersion(worker){return new Promise((resolve,reject)=>{
+   const channel=new MessageChannel(),timer=setTimeout(()=>{channel.port1.close();reject(new Error('Worker did not respond'));},3000);
+   channel.port1.onmessage=e=>{clearTimeout(timer);channel.port1.close();resolve(e.data);};
+   worker.postMessage({type:'VERSION'},[channel.port2]);
+ });}
+ async function showReady(){
+   const worker=registration?.waiting||registration?.active;
+   if(!worker)return false;
+   try{const version=await workerVersion(worker);if(version===APP_VERSION)return false;
+     readyWorker=worker;$('updateMessage').textContent='JellyList '+version+' is ready. Your saved catalogue and settings will be retained.';
+     $('updateNotice').hidden=version===dismissedVersion;status('Application update ready.');return true;
+   }catch{return false;}
+ }
+ function watch(worker){if(!worker)return;worker.addEventListener('statechange',()=>{
+   if(worker.state==='installed'||worker.state==='activated')showReady();
+   if(worker.state==='redundant')status('Update could not be installed. Current version retained.');
+ });}
+ async function check(force=false){
+   if(!registration||checking)return;
+   if(force)dismissedVersion=null;
+   if(await showReady())return;
+   if(!force&&Date.now()-(read(checkKey)||0)<day)return;
+   checking=true;$('checkUpdate').disabled=true;
+   if(force)status('Checking for application updates…');
+   const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),8000);
+   try{
+     const response=await fetch('./version.json',{cache:'no-cache',credentials:'omit',redirect:'error',signal:controller.signal});
+     if(!response.ok)throw new Error('Version check failed');
+     const data=await response.json();
+     if(typeof data.version!=='string'||!/^\d+(\.\d+){2,3}$/.test(data.version))throw new Error('Invalid version file');
+     if(data.version===APP_VERSION){write(checkKey,Date.now());status('JellyList is up to date.');}
+     else {status('Downloading application update…');await registration.update();watch(registration.installing);if(!await showReady()&&!registration.installing)status('Update not ready yet. Try again shortly.');}
+   }catch{if(force)status('Unable to check for updates. Your cached application is still available.');}
+   finally{clearTimeout(timer);checking=false;$('checkUpdate').disabled=false;}
+ }
+ $('checkUpdate').onclick=()=>check(true);
+ $('updateLater').onclick=async()=>{ $('updateNotice').hidden=true;try{dismissedVersion=await workerVersion(readyWorker);}catch{} };
+ $('updateNow').onclick=()=>{
+   if(!updateSafe()){$('updateMessage').textContent='Please wait for the current catalogue or artwork operation to finish.';return;}
+   if(!readyWorker)return;
+   if(registration.waiting){applying=true;readyWorker.postMessage({type:'ACTIVATE'});}
+   else location.reload();
+ };
+ navigator.serviceWorker.addEventListener('controllerchange',()=>{if(applying)location.reload();else showReady();});
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async reg=>{
+   registration=reg;reg.addEventListener('updatefound',()=>watch(reg.installing));watch(reg.installing);
+   await navigator.serviceWorker.ready;$('installStatus').textContent='Offline app ready. Install via Chrome menu if needed.';
+   check();window.addEventListener('online',()=>check());document.addEventListener('visibilitychange',()=>{if(!document.hidden)check();});
+ }).catch(e=>{$('installStatus').textContent='Offline setup failed: '+e.message;});
+}else{$('installStatus').textContent='Trusted HTTPS required for offline launching and installation.';$('checkUpdate').disabled=true;}
+</script>
+</body>
+</html>

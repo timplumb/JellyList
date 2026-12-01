@@ -1,0 +1,11 @@
+<!doctype html><html lang="en-GB"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>JellyList update recovery</title><link rel="stylesheet" href="style.css?v=1.6"><main class="wrap guide"><h1>JellyList update recovery</h1><p>Use this page if an older cached app will not update. It does not delete your saved catalogue, artwork or credentials.</p><button id="recover">Check and install application update</button><p id="result" role="status"></p><p><a href="app/">Open JellyList</a></p></main><script>
+const button=document.getElementById('recover'),result=document.getElementById('result');
+button.onclick=async()=>{button.disabled=true;result.textContent='Checking…';try{
+const reg=await navigator.serviceWorker.register('./app/sw.js',{scope:'./app/',updateViaCache:'none'});
+await reg.update();
+const worker=reg.installing||reg.waiting||reg.active;
+if(!worker)throw Error('No application worker found');
+await new Promise((resolve,reject)=>{const timer=setTimeout(()=>reject(Error('Update timed out; try again online')),45000);function state(){if(worker.state==='installed')worker.postMessage({type:'ACTIVATE'});if(worker.state==='activated'||worker.state==='redundant'){clearTimeout(timer);worker.removeEventListener('statechange',state);worker.state==='activated'?resolve():reject(Error('Update failed'));}}worker.addEventListener('statechange',state);state();});
+result.textContent='Application worker active. Close any old JellyList windows and open JellyList again.';
+}catch(e){result.textContent=e.message;}finally{button.disabled=false;}};
+</script></html>
