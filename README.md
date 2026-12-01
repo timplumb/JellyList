@@ -4,7 +4,7 @@
 
 JellyList is a lightweight, offline-first companion for Jellyfin. It lets you check your film, television and music collection while away from home, without needing to expose your Jellyfin server to the internet.
 
-[Project website](https://jellylist.pureretro.co.uk/) · [Launch JellyList](https://jellylist.pureretro.co.uk/app/) · [Getting started](https://jellylist.pureretro.co.uk/getting-started.html)
+[Project website](https://jellylist.co.uk/) · [Launch JellyList](https://jellylist.co.uk/app/) · [Getting started](https://jellylist.co.uk/getting-started.html)
 
 ## Features
 
@@ -27,7 +27,7 @@ Keep your API key private. JellyList stores connection details and catalogue dat
 
 ## Development
 
-The current development build is v0.5.1.4 (website v1.6). The app uses plain HTML, CSS and JavaScript, browser storage and a service worker, with no build step or application backend. Self-hosting requires an HTTPS origin for normal service worker operation. The optional website feedback form requires PHP 8+ and private mail configuration.
+The current development build is v0.5.2.0 (website v1.6). The app uses plain HTML, CSS and JavaScript, browser storage and a service worker, with no build step or application backend. Self-hosting requires an HTTPS origin for normal service worker operation. The optional website feedback form requires PHP 8+ and private mail configuration.
 
 Chrome on macOS and Android has been tested; other browsers may have different local-network access restrictions. See the website for compatibility information.
 
