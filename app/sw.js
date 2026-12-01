@@ -1,9 +1,9 @@
-// JellyList 0.5.1.4 — bump VERSION for every application release.
-const VERSION='0.5.1.4';
+// JellyList 0.5.2.0 — bump VERSION for every application release.
+const VERSION='0.5.2.0';
 const BASE=new URL(self.registration.scope);
 const PREFIX='jellylist-shell:'+BASE.href+':';
 const CACHE=PREFIX+VERSION;
-const SHELL=['index.html','manifest.json','icon-192.png','icon-512.png'];
+const SHELL=['index.html','manifest.json','icon-192.png','icon-512.png','i18n.js','languages/en.json'];
 const url=p=>new URL(p,BASE).href;
 self.addEventListener('install',event=>event.waitUntil((async()=>{
   const cache=await caches.open(CACHE);
