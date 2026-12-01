@@ -1,0 +1,6 @@
+# Allow browser revalidation of release metadata and the service worker.
+<IfModule mod_headers.c>
+  <FilesMatch "^(sw\.js|version\.json|index\.html)$">
+    Header set Cache-Control "no-cache, must-revalidate"
+  </FilesMatch>
+</IfModule>
