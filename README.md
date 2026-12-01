@@ -27,7 +27,7 @@ Keep your API key private. JellyList stores connection details and catalogue dat
 
 ## Development
 
-The current development build is v0.5.2.0 (website v1.6). The app uses plain HTML, CSS and JavaScript, browser storage and a service worker, with no build step or application backend. Self-hosting requires an HTTPS origin for normal service worker operation. The optional website feedback form requires PHP 8+ and private mail configuration.
+The current development build is v0.5.2.2 (website v1.6). The app uses plain HTML, CSS and JavaScript, browser storage and a service worker, with no build step or application backend. Self-hosting requires an HTTPS origin for normal service worker operation. The optional website feedback form requires PHP 8+ and private mail configuration.
 
 Chrome on macOS and Android has been tested; other browsers may have different local-network access restrictions. See the website for compatibility information.
 
@@ -38,3 +38,9 @@ Report problems or suggest improvements via [GitHub Issues](https://github.com/t
 JellyList is licensed under the [GNU Affero General Public License v3.0](LICENSE) (AGPL-3.0-only).
 
 JellyList is an independent project and is not affiliated with [Jellyfin](https://jellyfin.org/).
+
+## Translations
+
+Language dictionaries are in `app/languages/`. Use `en.json` as the master, preserve keys and placeholders, and use UTF-8. English, French and German are bundled for offline use.
+
+Information timing records now store language-independent values. Legacy text records are removed; refresh to repopulate timings. Catalogue and last sync dates are retained.

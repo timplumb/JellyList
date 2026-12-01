@@ -133,5 +133,11 @@
   "type.movies": "Movies",
   "type.shows": "Shows",
   "type.music": "Music",
-  "ui.settings_version": "Settings · v{version}"
+  "ui.settings_version": "Settings · v{version}",
+  "ui.language": "Language",
+  "ui.language_auto": "Automatic (browser language)",
+  "ui.language_help": "Choose your preferred application language.",
+  "ui.language_busy": "Wait for the current operation to finish before changing language.",
+  "ui.language_save_failed": "Unable to save language preference.",
+  "error.unexpected": "Unexpected response or application error"
 }
